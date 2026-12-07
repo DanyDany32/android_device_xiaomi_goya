@@ -183,7 +183,8 @@ fi
 
 # Keep the generated proprietary tree deterministic. Only re-import the
 # directories owned by this script; never wipe unrelated user files.
-rm -rf "${DEVICE_DIR}/proprietary/odm" "${DEVICE_DIR}/proprietary/vendor"
+rm -rf "${DEVICE_DIR}/proprietary/odm" "${DEVICE_DIR}/proprietary/vendor" \
+    "${DEVICE_DIR}/proprietary/system"
 install -d "${DEVICE_DIR}/proprietary"
 
 copy_optional() {
@@ -235,6 +236,14 @@ copy_glob_optional "$touch_src/etc/touch/*.json" \
     "${DEVICE_DIR}/proprietary/odm/etc/touch" 0644
 copy_optional "$touch_src/etc/vintf/manifest/vendor.xiaomi.hw.touchfeature-service.xml" \
     "${DEVICE_DIR}/proprietary/odm/etc/vintf/manifest/vendor.xiaomi.hw.touchfeature-service.xml" 0644
+
+# The Android 17 touchfeature HAL imports ALooper/AMessage from the platform
+# stagefright library. Keep it in /system/lib64, the standard path used by the
+# service's LD_LIBRARY_PATH, so the vendor libc++ and stock dependencies load
+# from the same fragment.
+system_src="$root/files/system"
+copy_optional "$system_src/lib64/libstagefright_foundation.so" \
+    "${DEVICE_DIR}/proprietary/system/lib64/libstagefright_foundation.so" 0644
 
 vendor_src="$root/files/vendor"
 copy_optional "$vendor_src/bin/tee-supplicant" \

@@ -220,8 +220,6 @@ mtk_mdpm.ko
 mtk_rpmsg_mbox.ko
 mtk-mbox.ko
 mtk_tinysys_ipi.ko
-unfairmem.ko
-scene_swappiness.ko
 sec.ko
 uload_ind.ko
 load_track.ko

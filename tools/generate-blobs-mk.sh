@@ -53,6 +53,16 @@ for library in "${DEVICE_DIR}/proprietary/odm/lib64/"*.so; do
         "recovery/root/system/lib64/goya-touch/$(basename -- "$library")"
 done
 
+# System libraries that the stock ODM HALs link directly. The recovery
+# fragment normally supplies its own /system/lib64, but the Android 17
+# touchfeature service needs the platform stagefright library, which is not
+# part of the AOSP recovery build.
+for library in "${DEVICE_DIR}/proprietary/system/lib64/"*.so; do
+    [ -f "$library" ] || continue
+    add_copy "proprietary/system/lib64/$(basename -- "$library")" \
+        "recovery/root/system/lib64/$(basename -- "$library")"
+done
+
 for asset in \
     "${DEVICE_DIR}/proprietary/odm/firmware/"* \
     "${DEVICE_DIR}/proprietary/odm/etc/touch/"*; do

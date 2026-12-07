@@ -94,8 +94,8 @@ on early-init
     symlink /system/etc/goya-touch/novatek_nt38771_o12a_mp_tm.bin /vendor/odm/firmware/novatek_nt38771_o12a_mp_tm.bin
     symlink /system/etc/goya-touch/o12a_nova_csot_thp_config.ini /vendor/odm/firmware/o12a_nova_csot_thp_config.ini
     symlink /system/etc/goya-touch/o12a_nova_tm_thp_config.ini /vendor/odm/firmware/o12a_nova_tm_thp_config.ini
-    symlink /system/etc/goya-touch/smooth.tflite /vendor/odm/firmware/smooth.tflite
-    symlink /system/etc/goya-touch/water_check.tflite /vendor/odm/firmware/water_check.tflite
+    # HyperOS 4 no longer ships smooth.tflite/water_check.tflite; do not create
+    # dangling aliases for optional models that are absent from the firmware.
 
     symlink /system/etc/goya-touch/novatek_nt38771_o12a_fw_csot.bin /odm/firmware/novatek_nt38771_o12a_fw_csot.bin
     symlink /system/etc/goya-touch/novatek_nt38771_o12a_fw_tm.bin /odm/firmware/novatek_nt38771_o12a_fw_tm.bin
@@ -103,8 +103,6 @@ on early-init
     symlink /system/etc/goya-touch/novatek_nt38771_o12a_mp_tm.bin /odm/firmware/novatek_nt38771_o12a_mp_tm.bin
     symlink /system/etc/goya-touch/o12a_nova_csot_thp_config.ini /odm/firmware/o12a_nova_csot_thp_config.ini
     symlink /system/etc/goya-touch/o12a_nova_tm_thp_config.ini /odm/firmware/o12a_nova_tm_thp_config.ini
-    symlink /system/etc/goya-touch/smooth.tflite /odm/firmware/smooth.tflite
-    symlink /system/etc/goya-touch/water_check.tflite /odm/firmware/water_check.tflite
 
     mkdir /persist 0755 root root
 

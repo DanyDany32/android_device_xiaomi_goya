@@ -130,6 +130,23 @@ rm -f \
     "$ramdisk/system/bin/gnused" \
     "$ramdisk/sbin/gnutar" \
     "$ramdisk/sbin/gnused"
+
+# The Android 17 stock platform fragment is ~1 MB larger than the Android 16
+# one, so the recovery fragment must give back space to stay under the 64 MB
+# combined vendor ramdisk limit. Bash is a 1.4 MB statically linked shell that
+# only feeds the optional interactive terminal; OrangeFox scripts and the
+# terminal itself run through /system/bin/sh. The three libraries below have
+# no NEEDED or dlopen users in the recovery fragment (bash and nano are
+# static, blkid is a toybox applet), and Chococooky is not referenced by any
+# twres XML. Together they free about 1.45 MB compressed.
+rm -f \
+    "$ramdisk/system/bin/bash" \
+    "$ramdisk/sbin/bash" \
+    "$ramdisk/system/lib64/libncurses.so" \
+    "$ramdisk/system/lib64/libnl.so" \
+    "$ramdisk/system/lib64/libblkid.so" \
+    "$ramdisk/twres/fonts/Chococooky.ttf"
+
 if [ ! -f "$ramdisk/system/bin/ziptool" ]; then
     rm -f "$ramdisk/system/bin/unzip" "$ramdisk/system/bin/zipinfo"
 fi

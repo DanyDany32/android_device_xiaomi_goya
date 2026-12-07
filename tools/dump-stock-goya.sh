@@ -154,6 +154,9 @@ copy_glob_optional '/odm/firmware/o12a_nova_*_thp_config.ini'
 copy_optional /odm/firmware/smooth.tflite
 copy_optional /odm/firmware/water_check.tflite
 copy_glob_optional '/odm/etc/touch/*.json'
+# The Android 17 touchfeature HAL uses ALooper/AMessage from the platform
+# stagefright library; it is not part of the vendor or ODM trees.
+copy_optional /system/lib64/libstagefright_foundation.so
 
 # MiTEE / KeyMint / Gatekeeper / Weaver. These are optional so a Stage 1
 # build (boot, touch, USB, MTP) still succeeds when the vendor blob layout
@@ -190,6 +193,7 @@ for pattern in \
     '/vendor/lib64/libjc_keymint_transport.nxp.so' \
     '/vendor/lib64/lib_android_keymaster*.so' \
     '/vendor/lib64/libbase.so' \
+    '/vendor/lib64/libc++.so' \
     '/vendor/lib64/libcppbor*.so' \
     '/vendor/lib64/libcppcose*.so' \
     '/vendor/lib64/libcrypto.so' \

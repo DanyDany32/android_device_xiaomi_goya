@@ -4,7 +4,7 @@
     "product":"goya",
 
     "SUPER CORE": {
-        "FIRSTFRAME_DURATION_ENABLE": true,
+        "FIRSTFRAME_DURATION_ENABLE": false,
         "SUPERTOUCH_ENABLE": false,
         "PENDINGBUFFER_ENABLE": true,
         "FIRSTFRAME_BOOST_ENABLE": true,

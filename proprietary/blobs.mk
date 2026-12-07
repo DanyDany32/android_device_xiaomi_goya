@@ -15,14 +15,13 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/proprietary/odm/lib64/libtouchreport_hal.so:recovery/root/system/lib64/goya-touch/libtouchreport_hal.so \
     $(DEVICE_PATH)/proprietary/odm/lib64/libtouchreport_sensor.so:recovery/root/system/lib64/goya-touch/libtouchreport_sensor.so \
     $(DEVICE_PATH)/proprietary/odm/lib64/vendor.xiaomi.hardware.framecapturemanager-V1-ndk.so:recovery/root/system/lib64/goya-touch/vendor.xiaomi.hardware.framecapturemanager-V1-ndk.so \
+    $(DEVICE_PATH)/proprietary/system/lib64/libstagefright_foundation.so:recovery/root/system/lib64/libstagefright_foundation.so \
     $(DEVICE_PATH)/proprietary/odm/firmware/novatek_nt38771_o12a_fw_csot.bin:recovery/root/system/etc/goya-touch/novatek_nt38771_o12a_fw_csot.bin \
     $(DEVICE_PATH)/proprietary/odm/firmware/novatek_nt38771_o12a_fw_tm.bin:recovery/root/system/etc/goya-touch/novatek_nt38771_o12a_fw_tm.bin \
     $(DEVICE_PATH)/proprietary/odm/firmware/novatek_nt38771_o12a_mp_csot.bin:recovery/root/system/etc/goya-touch/novatek_nt38771_o12a_mp_csot.bin \
     $(DEVICE_PATH)/proprietary/odm/firmware/novatek_nt38771_o12a_mp_tm.bin:recovery/root/system/etc/goya-touch/novatek_nt38771_o12a_mp_tm.bin \
     $(DEVICE_PATH)/proprietary/odm/firmware/o12a_nova_csot_thp_config.ini:recovery/root/system/etc/goya-touch/o12a_nova_csot_thp_config.ini \
     $(DEVICE_PATH)/proprietary/odm/firmware/o12a_nova_tm_thp_config.ini:recovery/root/system/etc/goya-touch/o12a_nova_tm_thp_config.ini \
-    $(DEVICE_PATH)/proprietary/odm/firmware/smooth.tflite:recovery/root/system/etc/goya-touch/smooth.tflite \
-    $(DEVICE_PATH)/proprietary/odm/firmware/water_check.tflite:recovery/root/system/etc/goya-touch/water_check.tflite \
     $(DEVICE_PATH)/proprietary/odm/etc/touch/dynamicrate.json:recovery/root/system/etc/goya-touch/dynamicrate.json \
     $(DEVICE_PATH)/proprietary/odm/etc/touch/gameturbotool-control.json:recovery/root/system/etc/goya-touch/gameturbotool-control.json \
     $(DEVICE_PATH)/proprietary/odm/etc/touch/gameturbotool-fastinput.json:recovery/root/system/etc/goya-touch/gameturbotool-fastinput.json \

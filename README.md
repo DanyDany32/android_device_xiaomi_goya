@@ -208,9 +208,10 @@ Il device tree include già:
   Gatekeeper MiTEE e (se presente) Weaver NXP;
 - bind di `/persist` e alias ODM in `init.recovery.mt6899.rc`;
 - fstab `userdata` con `aes-256-hctr2` e key directory metadata;
-- librerie touch e servizio TouchReport per la UI;
+- librerie touch e servizio TouchReport per la UI; la HAL Android 17 usa
+  inoltre `libstagefright_foundation.so`, importata da `/system/lib64`;
 - libc++ vendor stock (`vendor/lib64/libc++.so`) nel frammento recovery: i
-  binari Android 16 di KeyMint/Gatekeeper/health sono BIND_NOW e richiedono
+  binari Android 16/17 di KeyMint/Gatekeeper/health sono BIND_NOW e richiedono
   `std::__libcpp_verbose_abort`, che la libc++ di OrangeFox non esporta.
 
 Per completare il decrypt servono solo due TA MiTEE, AndroidKeymaster
@@ -220,6 +221,13 @@ non li usa e i container sono quasi incomprimibili. Il ramdisk combinato ha un
 limite fisico di 64.000.000 byte: R6 (62.484.458 byte) è bootabile, mentre
 64.734.211 byte mandano il bootloader in bootloop. La build si ferma sopra
 64.000.000 byte.
+
+Con HyperOS 4 il frammento platform stock è cresciuto di circa 1,05 MB. Per
+restare sotto il limite il callback rimuove dal frammento recovery la shell
+statica `bash` (il terminale OrangeFox usa `/system/bin/sh`), tre librerie
+senza utenti (`libncurses`, `libnl`, `libblkid`) e il font non referenziato
+`Chococooky.ttf`, recuperando circa 1,45 MB compressi. Il repack ricalcola
+comunque il totale e si ferma se supera 64.000.000 byte.
 
 Il decrypt FBE è stato validato sul dispositivo. Il firmware stock mantiene,
 accanto al protector Weaver, un secondo protector LSKF basato su
@@ -249,9 +257,10 @@ symlink `unzip`/`zipinfo` e `sbin/zip`) e `magiskboot`
 (`system/bin/magiskboot` con symlink `sbin/magiskboot`) per l'integrazione
 Magisk e la manipolazione delle immagini di boot. Rimuove `gnutar`, `gnused` e
 `scp.ko`, che non servono in recovery e occupano spazio prezioso: `tar` e `sed`
-restano disponibili via toybox. `magiskboot` costa circa 750 KB compressi e
-lascia ~333 KB di margine sotto il limite di 64.000.000 byte del vendor
-ramdisk; per questo va verificato il boot sul dispositivo dopo ogni modifica.
+restano disponibili via toybox. `magiskboot` costa circa 750 KB compressi. Il margine sotto il limite di
+64.000.000 byte dipende dal frammento platform stock e viene verificato dal
+repack a ogni build; il boot sul dispositivo va comunque provato dopo ogni
+modifica.
 
 ### Addon Magisk
 
