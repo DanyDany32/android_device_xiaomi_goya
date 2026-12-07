@@ -224,10 +224,13 @@ limite fisico di 64.000.000 byte: R6 (62.484.458 byte) è bootabile, mentre
 
 Con HyperOS 4 il frammento platform stock è cresciuto di circa 1,05 MB. Per
 restare sotto il limite il callback rimuove dal frammento recovery la shell
-statica `bash` (il terminale OrangeFox usa `/system/bin/sh`), tre librerie
-senza utenti (`libncurses`, `libnl`, `libblkid`) e il font non referenziato
-`Chococooky.ttf`, recuperando circa 1,45 MB compressi. Il repack ricalcola
-comunque il totale e si ferma se supera 64.000.000 byte.
+statica `bash` (il terminale OrangeFox usa `/system/bin/sh`), due librerie
+senza utenti (`libncurses`, `libnl`) e il font non referenziato
+`Chococooky.ttf`, recuperando circa 1,33 MB compressi. `libblkid` invece
+resta: il binario `recovery` è un PIE statico impacchettato con UPX e il suo
+payload la carica a runtime, quindi la dipendenza non compare nell'ELF
+esterno. Il repack ricalcola comunque il totale e si ferma se supera
+64.000.000 byte.
 
 Il decrypt FBE è stato validato sul dispositivo. Il firmware stock mantiene,
 accanto al protector Weaver, un secondo protector LSKF basato su
